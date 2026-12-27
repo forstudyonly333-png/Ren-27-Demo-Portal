@@ -1,0 +1,48 @@
+# Render Blueprint for Renaissance '27 (Next.js App Router)
+# Deploy via Render Dashboard -> New -> Blueprint -> select Ren-27-Demo-Portal
+services:
+  - type: web
+    name: renaissance-27
+    runtime: node
+    plan: free
+    region: singapore # Closest free Render region to India (JECRC Jaipur)
+    buildCommand: npm install && npm run build
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: NEXT_PUBLIC_EVENT_NAME
+        value: Renaissance '27
+      - key: NEXT_PUBLIC_EVENT_COLLEGE
+        value: JECRC
+      - key: NEXT_PUBLIC_EVENT_DATE
+        value: 2027-03-19T10:00:00+05:30
+      - key: NEXT_PUBLIC_EVENT_VENUE
+        value: JECRC Main Campus, Jaipur
+      - key: NEXT_PUBLIC_EVENT_PASS_TITLE
+        value: Main Fest Pass
+      - key: NEXT_PUBLIC_EVENT_PASS_DETAILS
+        value: Full access to pro nights, cultural events, and DJ evening. Carry physical JECRC ID card.
+      - key: NEXT_PUBLIC_TICKET_PRICE
+        value: "500"
+      - key: NEXT_PUBLIC_WHATSAPP_NUMBER
+        value: "919876543210"
+      - key: NEXT_PUBLIC_GOOGLE_FORM_AUDIT_URL
+        value: https://forms.google.com/your-audit-form-link
+      - key: EMAIL_MODE
+        value: mock
+      - key: MOCK_FAIL_EMAIL_PATTERNS
+        value: fail,bounce,@invalid
+      - key: EMAIL_BATCH_SIZE
+        value: "5"
+      - key: EMAIL_DELAY_MS
+        value: "1500"
+      - key: EMAIL_MAX_RETRIES
+        value: "3"
